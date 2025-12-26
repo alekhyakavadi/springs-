@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+<bean id="Sample"
+      name="Sample"
+      class="com.jspiders.spring.demo.Sample"
+      scope="prototype"/>
+
+
+
+    <bean id="contact"
+          name ="contact"
+          class="com.jspiders.spring.demo.model.ContactInfo"/>
+    <bean
+            id ="address"
+            name="address"
+            class="com.jspiders.spring.demo.model.Address"/>
+
+    <bean
+        id ="employee"
+        name="employee"
+        class="com.jspiders.spring.demo.model.Employee">
+        <constructor-arg ref ="contact"/>
+
+<!--        // property tag depends on the setter methods-->
+        <property name="id" value="100"/>
+        <property name="name" value="emp-1"/>
+        <property name="salary" value="1000"/>
+        <property name="address" ref="address"/>
+    </bean>
+    <bean
+            id="Lifecycle"
+            name="Lifecycle"
+            class="com.jspiders.spring.demo.lifecycledemo"/>
+
+
+</beans>
